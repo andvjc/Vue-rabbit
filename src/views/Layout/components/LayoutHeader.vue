@@ -1,0 +1,112 @@
+<script setup>
+
+</script>
+
+<template>
+  <header class="app-header">
+    <div class="container">
+      <!-- logo 标签 -->
+      <h1 class="logo">
+        <RouterLink to="/">小兔鲜</RouterLink>
+      </h1>
+
+      <!-- 二级路由内容导航栏 -->
+      <ul class="app-header-nav">
+        <li class="home">
+          <RouterLink to="/">首页</RouterLink>
+        </li>
+        <li><RouterLink to="/">居家</RouterLink></li>
+        <li><RouterLink to="/">美食</RouterLink></li>
+        <li><RouterLink to="/">服饰</RouterLink></li>
+      </ul>
+
+      <!-- 搜索框 -->
+      <div class="search">
+        <i class="iconfont icon-search"></i>
+        <input type="text" placeholder="搜一搜">
+      </div>
+
+      <!-- 购物车图标 -->
+
+    </div>
+  </header>
+</template>
+
+
+<style scoped lang='scss'>
+  .app-header{
+    background-color: #fff;
+
+    .container{
+      display: flex;
+      align-items: center;
+    }
+
+    .logo{
+      width: 200px;
+
+      a{
+        display: block;
+        height: 132px;
+        width: 100%;
+        text-indent: -9999px;
+        background: url('@/assets/images/logo.png') 
+        no-repeat center 18px / contain;
+      }
+    }
+
+    .app-header-nav{
+      display: flex;
+      width: 820px;
+      padding-left: 40px;
+      position: relative;
+      z-index: 998;
+
+      li{
+        // flex: 1;
+        margin-right: 40px;
+        width: 38px;
+        text-align: center;
+
+        a{
+          display: inline-block;
+          font-size: 16px;
+          height: 32px;
+          line-height: 32px;
+        }
+
+        a:hover{
+          color: $xtxColor;
+          border-bottom: 1px solid $xtxColor;
+        }
+
+        // 选中状态
+        .active{
+          color: $xtxColor;
+          border-bottom: 1px solid $xtxColor;
+        }
+      }
+    }
+
+    .search{
+      position: relative;
+      width: 170px;
+      height: 32px;
+      border-bottom: 1px solid #e7e7e7;
+      line-height: 32px;
+
+      .icon-search{
+        font-size: 18px;
+        margin-left: 5px;
+      }
+
+      input{
+        width: 140px;
+        padding-left: 5px;
+        color: #666;
+      }
+    }
+
+  }
+
+</style>
