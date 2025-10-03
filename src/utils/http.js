@@ -1,0 +1,28 @@
+// axios 基础的封装
+import axios from "axios";
+
+//基础配置通常包括：
+// 1. 实例化 - baseURL + timeout
+// 2. 拦截器 - 携带token 401拦截等
+
+// 创建axios实例
+const httpInstance = axios.create({
+  baseURL: 'http://pcapi-xiaotuxian-front-devtest.itheima.net',
+  // 超时时间
+  timeout: 5000
+})
+
+// 拦截器
+
+// axios请求拦截器
+httpInstance.interceptors.request.use(config => {
+  return config
+}, e => Promise.reject(e))
+
+// axios响应式拦截器
+httpInstance.interceptors.response.use(res => res.data, e => {
+  return Promise.reject(e)
+})
+
+// 抛出实例
+export default httpInstance
