@@ -24,5 +24,5 @@ httpInstance.interceptors.response.use(res => res.data, e => {
   return Promise.reject(e)
 })
 
-// 抛出实例
+// 默认导出实例 
 export default httpInstance
