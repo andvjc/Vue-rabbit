@@ -1,35 +1,34 @@
 <script setup>
-  import { onMounted, ref } from 'vue';
-  import { getCategoryAPI } from '@/apis/layout';
+  // 使用 pinia 中的数据
+  import { useCategoryStore } from '@/stores/category';
 
-
-
+  const categoryStore = useCategoryStore()
 // 封装一下接口函数
-const categoryList = ref([])
-const getCategoryList = async () =>{
-  const res = await getCategoryAPI()
-  categoryList.value = res.result
-}
+// const categoryList = ref([])
+// const getCategoryList = async () =>{
+//   const res = await getCategoryAPI()
+//   categoryList.value = res.result
+// }
 
 
 // 生命周期函数中调用
-onMounted(() =>{
-  getCategoryList()
+// onMounted(() =>{
+//   getCategoryList()
 
-  // 导航栏滑动固定(由于使用了 document.querySelector(), 所以一定要在挂载完成后再使用)
-  // const header = document.querySelector('.app-header')
-  // window.addEventListener('scroll', () =>{
-  //   // 页面向上卷走的高度
-  //   const n = document.documentElement.scrollTop
-  //   if(n >= 78){
-  //     header.style.position = 'fixed'
-  //     header.style.top = '0'
-  //   }
-  //   else{
-  //     header.style.position = 'relative'
-  //   }
-  // })
-})
+//   // 导航栏滑动固定(由于使用了 document.querySelector(), 所以一定要在挂载完成后再使用)
+//   // const header = document.querySelector('.app-header')
+//   // window.addEventListener('scroll', () =>{
+//   //   // 页面向上卷走的高度
+//   //   const n = document.documentElement.scrollTop
+//   //   if(n >= 78){
+//   //     header.style.position = 'fixed'
+//   //     header.style.top = '0'
+//   //   }
+//   //   else{
+//   //     header.style.position = 'relative'
+//   //   }
+//   // })
+// })
 </script>
 
 <template>
@@ -45,8 +44,8 @@ onMounted(() =>{
         <li class="home">
           <RouterLink to="/">首页</RouterLink>
         </li>
-        <li v-for="item in categoryList" :key="item.id">
-          <RouterLink to="/">{{item.name}}</RouterLink>
+        <li v-for="item in categoryStore.categoryList" :key="item.id">
+          <RouterLink to="/">{{ item.name }}</RouterLink>
         </li>
       </ul>
 
