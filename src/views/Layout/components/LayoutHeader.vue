@@ -2,17 +2,33 @@
   import { onMounted, ref } from 'vue';
   import { getCategoryAPI } from '@/apis/layout';
 
-const categoryList = ref([])
+
 
 // 封装一下接口函数
+const categoryList = ref([])
 const getCategoryList = async () =>{
   const res = await getCategoryAPI()
   categoryList.value = res.result
 }
 
+
 // 生命周期函数中调用
 onMounted(() =>{
   getCategoryList()
+
+  // 导航栏滑动固定(由于使用了 document.querySelector(), 所以一定要在挂载完成后再使用)
+  // const header = document.querySelector('.app-header')
+  // window.addEventListener('scroll', () =>{
+  //   // 页面向上卷走的高度
+  //   const n = document.documentElement.scrollTop
+  //   if(n >= 78){
+  //     header.style.position = 'fixed'
+  //     header.style.top = '0'
+  //   }
+  //   else{
+  //     header.style.position = 'relative'
+  //   }
+  // })
 })
 </script>
 
@@ -50,6 +66,7 @@ onMounted(() =>{
 <style scoped lang='scss'>
   .app-header{
     background-color: #fff;
+    width: 100%;
 
     .container{
       display: flex;
