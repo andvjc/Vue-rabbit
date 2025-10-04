@@ -26,9 +26,8 @@ defineProps({
       </div>
   
       <!-- 商品内容 -->
-      <div>
-
-      </div>
+      <!-- 这里不像文本数据单一，所以通过插槽来实现 -->
+      <slot></slot>
     </div>
   </div>
 </template>
