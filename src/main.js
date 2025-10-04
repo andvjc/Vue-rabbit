@@ -1,5 +1,6 @@
 import { createApp } from 'vue'
 import { createPinia } from 'pinia'
+import { useIntersectionObserver } from '@vueuse/core'
 
 import App from './App.vue'
 import router from './router'
@@ -27,5 +28,17 @@ app.directive('img-lazy', {
     // el: 指令绑定的标签元素  img
     // binding: binding.value  指令绑定的标签元素等号后面的值  图片Url
     console.log(el, binding)
+    // 监测函数
+    useIntersectionObserver(
+      el,
+      // isIntersecting 是否进入视口
+      ([{ isIntersecting }]) => {
+        console.log(isIntersecting)
+        if (isIntersecting) {
+          // 进入视口区域，开始请求加载
+          el.src = binding.value
+        }
+      },
+    )
   }
 })
