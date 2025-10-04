@@ -2,9 +2,14 @@ import httpInstance from "@/utils/http";
 
 
 // 获取轮播图的接口函数
-export function getBannerAPI() {
+export function getBannerAPI(params = {}) {
+  // 默认参数为 1 
+  const { distributionSite = '1' } = params
   return httpInstance({
-    url: '/home/banner'
+    url: '/home/banner',
+    params: {
+      distributionSite
+    }
   })
 }
 
