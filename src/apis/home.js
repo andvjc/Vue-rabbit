@@ -21,3 +21,10 @@ export const getHotAPI = () => {
     url: '/home/hot'
   })
 }
+
+// 获取产品列表中商品的数据
+export const getGoodsAPI = () => {
+  return httpInstance({
+    url: '/home/goods'
+  })
+}
