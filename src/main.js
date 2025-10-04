@@ -19,3 +19,13 @@ app.use(createPinia())
 app.use(router)
 
 app.mount('#app')
+
+// 定义全局指令
+
+app.directive('img-lazy', {
+  mounted(el, binding) {
+    // el: 指令绑定的标签元素  img
+    // binding: binding.value  指令绑定的标签元素等号后面的值  图片Url
+    console.log(el, binding)
+  }
+})

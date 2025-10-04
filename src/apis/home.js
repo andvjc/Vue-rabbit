@@ -14,3 +14,10 @@ export const findNewAPI = () => {
     url: '/home/new'
   })
 }
+
+// 获取人气推荐的接口函数
+export const getHotAPI = () => {
+  return httpInstance({
+    url: '/home/hot'
+  })
+}
