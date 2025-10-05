@@ -1,5 +1,6 @@
 <script setup>
-import { ref } from 'vue';
+import { useMouseInElement } from '@vueuse/core';
+import { ref, watch } from 'vue';
 
 // 图片列表
 const imageList = [
@@ -17,16 +18,57 @@ const enterhandler = (i) => {
   activeIndex.value = i
 }
 
+// 获取鼠标相对位置
+const target = ref(null)
+const { elementX, elementY, isOutside} = useMouseInElement(target)
+
+// 3. 控制滑块跟随鼠标移动（监听elementX/Y变化，一旦变化 重新设置left/top）
+const left = ref(0)
+const top = ref(0)
+
+// 监听 elementX/Y 变化
+watch([elementX, elementY, isOutside], () => {
+  // 如果鼠标没有移入到盒子里面 直接不执行后面的逻辑
+  if(isOutside.value){
+    return
+  }
+  // 有效范围内控制滑块距离
+  // 横向
+  if(elementX.value > 100 && elementX.value < 300){
+    // 这里的 100 是滑块大小的一半，滑块宽高是200px
+    left.value = elementX.value - 100
+  }
+  if(elementY.value > 100 && elementY.value < 300){
+    // 这里的 100 是滑块大小的一半，滑块宽高是200px
+    top.value = elementY.value - 100
+  }
+
+  // 处理边界
+  if(elementX < 100){
+    left.value = 0
+  }
+  if(elementX > 300){
+    left.value = 200
+  }
+  if(elementY < 100){
+    top.value = 0
+  }
+  if(elementY > 300){
+    top.value = 200
+  }
+})
 </script>
 
 
 <template>
   <div class="goods-image">
     <!-- 左侧大图 -->
+    <!-- 模板引用（ref）的作用是：给某个 DOM 元素 或 组件实例 取一个“名字”，方便在 JS 逻辑里直接访问它。 -->
+    <!-- 像 document.querySelector 一样 -->
     <div class="middle" ref="target"> 
       <img :src="imageList[activeIndex]" alt="">
       <!-- 蒙层小滑块 -->
-      <div class="layer" :style="{ left: `0px`, top: `0px` }"></div>
+      <div class="layer" :style="{ left: `${left}px`, top: `${top}px` }"></div>
     </div>
     <!-- 小图列表 -->
     <ul class="small">
