@@ -1,5 +1,20 @@
 <script setup>
 import { ArrowRight } from '@element-plus/icons-vue'
+import { queryCategoryFilterAPI } from '@/apis/category';
+import { onMounted, ref } from 'vue';
+import { useRoute } from 'vue-router';
+
+const categoryFilterDataById = ref({})
+const route = useRoute()
+
+const queryCategoryFilterDate = async() => {
+  const res = await queryCategoryFilterAPI(route.params.id)
+  categoryFilterDataById.value = res.result
+}
+
+onMounted(() => {
+  queryCategoryFilterDate()
+})
 
 </script>
 
@@ -9,8 +24,8 @@ import { ArrowRight } from '@element-plus/icons-vue'
     <div class="bread-container">
       <el-breadcrumb :separator-icon="ArrowRight">
         <el-breadcrumb-item :to="{ path: '/' }">首页</el-breadcrumb-item>
-        <el-breadcrumb-item :to="{ path: '/' }">居家</el-breadcrumb-item>
-        <el-breadcrumb-item>居家生活用品</el-breadcrumb-item>
+        <el-breadcrumb-item :to="{ path: `/category/${categoryFilterDataById.parentId}` }">{{ categoryFilterDataById.parentName }}</el-breadcrumb-item>
+        <el-breadcrumb-item>{{ categoryFilterDataById.name }}</el-breadcrumb-item>
       </el-breadcrumb>
     </div>
     <!-- 二级分类商品模块 -->
