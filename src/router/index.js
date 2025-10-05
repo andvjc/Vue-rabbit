@@ -39,6 +39,13 @@ const router = createRouter({
       component: Login
     },
   ],
+  // 切换路由时，页面重新回到顶部 (平滑地)
+  scrollBehavior() {
+    return {
+      top: 0,
+      behavior: 'smooth'
+    }
+  }
 })
 
 export default router
