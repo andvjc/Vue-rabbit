@@ -1,40 +1,17 @@
 <script setup>
 import { ArrowRight } from '@element-plus/icons-vue'
-import { queryCategoryAPI } from '@/apis/category';
-import { onMounted, ref } from 'vue';
-import { onBeforeRouteUpdate, useRoute } from 'vue-router';
-import { getBannerAPI } from '@/apis/home';
 import GoodsItem from '../Home/components/GoodsItem.vue';
+import { useBanner } from './composables/useBanner';
+import { useCategory } from './composables/useCategory';
 
-// 应该要是一个对象类型的数据
-const categoryDataById = ref({})
-// 专门用于获取路由参数
-const route = useRoute()
-const queryCategoryById = async(id) => {
-  // 通过 route.params.id 获取路由 id
-  const res = await queryCategoryAPI(id)
-  categoryDataById.value = res.result
-}
+// 获取 banner 的数据
+// 接收封装的函数的返回值
+const { bannerList } = useBanner()
 
-// 获取分类页轮播图数据
-const bannerList = ref([])
+// 获取 banner 的数据
+// 接收封装的函数的返回值
+const { categoryDataById } = useCategory()
 
-const getBannerList = async() =>{
-  const res = await getBannerAPI({
-    distributionSite: '2' 
-  })
-  bannerList.value = res.result
-}
-
-// 路由更新时，重新获取一下 categoryDataById 的数据
-onBeforeRouteUpdate((to) => {
-  queryCategoryById(to.params.id)
-})
-
-onMounted(() => {
-  queryCategoryById(route.params.id),
-  getBannerList()
-})
 </script>
 
 <template>
