@@ -1,9 +1,11 @@
 <script setup>
 import { ArrowRight } from '@element-plus/icons-vue'
-import { queryCategoryFilterAPI } from '@/apis/category';
+import { getSubCategoryAPI, queryCategoryFilterAPI } from '@/apis/category';
 import { onMounted, ref } from 'vue';
 import { useRoute } from 'vue-router';
+import GoodsItem from '../Home/components/GoodsItem.vue';
 
+// 获取分类页面数据用于面包屑导航
 const categoryFilterDataById = ref({})
 const route = useRoute()
 
@@ -16,6 +18,24 @@ onMounted(() => {
   queryCategoryFilterDate()
 })
 
+// 请求商品列表数据
+const goodList = ref([])
+// 定义请求数据的筛选条件
+const reqData = ref({
+  categoryId: route.params.id,
+  page: 1,
+  pageSize: 20,
+  sortField: 'publishTime'
+})
+
+const getGoodList = async() => {
+  const res = await getSubCategoryAPI(reqData)
+  goodList.value = res.result.items
+}
+
+onMounted(() => {
+  getGoodList()
+})
 </script>
 
 <template>
@@ -38,7 +58,7 @@ onMounted(() => {
       </el-tabs>
       <!-- 商品列表 -->
       <div class="body">
-
+        <GoodsItem v-for="goods in goodList" :goods="goods" :key="goods.id"></GoodsItem>
       </div>
     </div>
   </div>

@@ -22,3 +22,12 @@ export const queryCategoryFilterAPI = (id) => {
     }
   })
 }
+
+// 获取二级分类商品列表数据
+export const getSubCategoryAPI = (data) => {
+  return request({
+    url: '/category/goods/temporary',
+    method: 'POST',
+    data
+  })
+}
