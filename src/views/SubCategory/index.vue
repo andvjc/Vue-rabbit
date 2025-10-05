@@ -37,10 +37,26 @@ onMounted(() => {
   getGoodList()
 })
 
-// 
+// 改变筛选条件
 const tabChange = () => {
   reqData.value.page = 1
   getGoodList()
+}
+
+// 声明是否加载的变量标志
+const disabled = ref(false)
+// 滚动页面增添数据并拼接数据
+const load = async () => {
+  // 请求数据的 page + 1
+  reqData.value.page++
+  // 重新请求数据
+  const res = await getSubCategoryAPI(reqData.value)
+  // 将新老数据进行拼接
+  goodList.value = [...goodList.value, ...res.result.items]
+  // 判断是否还有数据，如果没有，则停止加载
+  if(res.result.items.length === 0){
+    disabled.value = true
+  }
 }
 </script>
 
@@ -63,7 +79,9 @@ const tabChange = () => {
         <el-tab-pane label="评论最多" name="evaluateNum"></el-tab-pane>
       </el-tabs>
       <!-- 商品列表 -->
-      <div class="body">
+      <!-- 利用 elementPlus 的 v-infinite-scroll 来处理滚动页面增添数据 -->
+      <!-- :infinite-scroll-disabled="disabled" 用于停止加载，注意有加冒号，所以 disabled 是一个需要声明的变量 -->
+      <div class="body" v-infinite-scroll="load" :infinite-scroll-disabled="disabled">
         <GoodsItem v-for="goods in goodList" :goods="goods" :key="goods.id"></GoodsItem>
       </div>
     </div>
