@@ -1,6 +1,7 @@
 <script setup>
   // 使用 pinia 中的数据
   import { useCategoryStore } from '@/stores/category';
+import { onMounted } from 'vue';
 
   const categoryStore = useCategoryStore()
 // 封装一下接口函数
@@ -29,6 +30,18 @@
 //   //   }
 //   // })
 // })
+
+// onMounted(() => {
+//   // 给首页添加 active 
+//   const nav = document.querySelector('.app-header-nav ul')
+//   nav.addEventListener('click', (e) => {
+//     if(e.target.tagName === 'A'){
+//       const navActive = document.querySelector('.app-header-nav .active')
+//       navActive.classList.remove('active')
+//       e.target.classList.add('active')
+//     }
+//   })   
+// })
 </script>
 
 <template>
@@ -45,7 +58,7 @@
           <RouterLink to="/">首页</RouterLink>
         </li>
         <li v-for="item in categoryStore.categoryList" :key="item.id">
-          <RouterLink :to="`/category/${ item.id }`">{{ item.name }}</RouterLink>
+          <RouterLink active-class="active" :to="`/category/${ item.id }`">{{ item.name }}</RouterLink>
         </li>
       </ul>
 
