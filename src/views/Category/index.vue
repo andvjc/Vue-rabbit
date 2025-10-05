@@ -2,7 +2,7 @@
 import { ArrowRight } from '@element-plus/icons-vue'
 import { queryCategoryAPI } from '@/apis/category';
 import { onMounted, ref } from 'vue';
-import { useRoute } from 'vue-router';
+import { onBeforeRouteUpdate, useRoute } from 'vue-router';
 import { getBannerAPI } from '@/apis/home';
 import GoodsItem from '../Home/components/GoodsItem.vue';
 
@@ -10,9 +10,9 @@ import GoodsItem from '../Home/components/GoodsItem.vue';
 const categoryDataById = ref({})
 // 专门用于获取路由参数
 const route = useRoute()
-const queryCategoryById = async() => {
+const queryCategoryById = async(id) => {
   // 通过 route.params.id 获取路由 id
-  const res = await queryCategoryAPI(route.params.id)
+  const res = await queryCategoryAPI(id)
   categoryDataById.value = res.result
 }
 
@@ -26,8 +26,13 @@ const getBannerList = async() =>{
   bannerList.value = res.result
 }
 
+// 路由更新时，重新获取一下 categoryDataById 的数据
+onBeforeRouteUpdate((to) => {
+  queryCategoryById(to.params.id)
+})
+
 onMounted(() => {
-  queryCategoryById(),
+  queryCategoryById(route.params.id),
   getBannerList()
 })
 </script>
