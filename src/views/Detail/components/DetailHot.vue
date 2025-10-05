@@ -1,6 +1,6 @@
 <script setup>
 import { getHotGoodsAPI } from '@/apis/detail';
-import { onMounted, ref } from 'vue';
+import { computed, onMounted, ref } from 'vue';
 import { useRoute } from 'vue-router';
 
 const hotGoodsList = ref([])
@@ -9,7 +9,7 @@ const route = useRoute()
 const getHotGoodsList = async () => {
   const res = await getHotGoodsAPI({
     id: route.params.id,
-    type: 2,
+    type: props.hotType,
   })
   hotGoodsList.value = res.result
   // console.log(hotGoodsList.value)
@@ -18,12 +18,28 @@ const getHotGoodsList = async () => {
 onMounted(() => {
   getHotGoodsList()
 })
+
+const props = defineProps({
+  hotType: {
+    // 定义参数类型
+    type: Number, // 1代表24小时热销榜 2代表周热销榜
+  }
+})
+
+const TYPEMAP = {
+  1: '24小时热销榜',
+  2: '周热销榜'
+}
+
+const title = computed(() => {
+  return TYPEMAP[props.hotType]
+})
 </script>
 
 
 <template>
   <div class="goods-hot">
-    <h3>周日榜单</h3>
+    <h3>{{ title }}</h3>
     <!-- 商品区块 -->
     <RouterLink to="/" class="goods-item" v-for="item in hotGoodsList" :key="item.id">
       <img :src="item.picture" alt="" />
