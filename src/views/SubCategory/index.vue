@@ -29,13 +29,19 @@ const reqData = ref({
 })
 
 const getGoodList = async() => {
-  const res = await getSubCategoryAPI(reqData)
+  const res = await getSubCategoryAPI(reqData.value)
   goodList.value = res.result.items
 }
 
 onMounted(() => {
   getGoodList()
 })
+
+// 
+const tabChange = () => {
+  reqData.value.page = 1
+  getGoodList()
+}
 </script>
 
 <template>
@@ -51,7 +57,7 @@ onMounted(() => {
     <!-- 二级分类商品模块 -->
     <div class="sub-container">
       <!-- 商品筛选按钮 -->
-      <el-tabs>
+      <el-tabs v-model="reqData.sortField" @tab-change="tabChange">
         <el-tab-pane label="最新商品" name="publishTime"></el-tab-pane>
         <el-tab-pane label="最高人气" name="orderNum"></el-tab-pane>
         <el-tab-pane label="评论最多" name="evaluateNum"></el-tab-pane>
