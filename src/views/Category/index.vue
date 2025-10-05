@@ -37,7 +37,8 @@ const { categoryDataById } = useCategory()
         <h3>全部分类</h3>
         <ul>
           <li v-for="i in categoryDataById.children" :key="i.id">
-            <RouterLink to="/">
+            <!-- 添加跳转路由 -->
+            <RouterLink :to="`/category/sub/${ i.id }`">
               <img :src="i.picture" />
               <p>{{ i.name }}</p>
             </RouterLink>
