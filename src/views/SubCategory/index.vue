@@ -52,6 +52,7 @@ const load = async () => {
   // 重新请求数据
   const res = await getSubCategoryAPI(reqData.value)
   // 将新老数据进行拼接
+  // goodList.value = goodList.value.concat(res.result.items)
   goodList.value = [...goodList.value, ...res.result.items]
   // 判断是否还有数据，如果没有，则停止加载
   if(res.result.items.length === 0){
