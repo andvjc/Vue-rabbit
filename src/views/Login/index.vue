@@ -1,6 +1,9 @@
 <script setup>
 import { ref } from 'vue';
-
+import { loginAPI } from '@/apis/user'
+import { ElMessage } from 'element-plus'
+import 'element-plus/theme-chalk/el-message.css'
+import { useRouter } from 'vue-router';
 
 
 // 表单校验
@@ -41,12 +44,19 @@ const rules = {
 
 // 统一表单校验
 const formRef = ref(null)
-
+// 区别于 useRoute() 常用于读取路由信息
+const router = useRouter() // 常用于跳转路由
 const doLogin = () => {
   // 组件本身的函数 validate 以及参数 valid (所有校验是否都通过)
-  formRef.value.validate((valid) => {
+  formRef.value.validate(async(valid) => {
     if(valid){
       console.log('校验通过，进行登录')
+      const res = await loginAPI(userInfo.value)
+      console.log(res)
+      // 提示用户
+      ElMessage({ type: 'success', message: '登录成功'})
+      // 登录成功后跳转首页
+      router.replace({ path: '/' })
     }
   })
 }

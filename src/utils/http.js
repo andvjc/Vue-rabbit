@@ -1,5 +1,7 @@
 // axios 基础的封装
 import axios from "axios";
+import { ElMessage } from 'element-plus'
+import 'element-plus/theme-chalk/el-message.css'
 
 //基础配置通常包括：
 // 1. 实例化 - baseURL + timeout
@@ -21,6 +23,11 @@ httpInstance.interceptors.request.use(config => {
 
 // axios响应式拦截器
 httpInstance.interceptors.response.use(res => res.data, e => {
+  // 在拦截器里进行统一的错误提示
+  ElMessage({
+    type: 'warning',
+    message: e.response.data.message
+  })
   return Promise.reject(e)
 })
 
