@@ -1,12 +1,16 @@
 <script setup>
 import { useUserStore } from '@/stores/user';
+import { useRouter } from "vue-router";
 
 const userStore = useUserStore()
 
-// 用户退出登录
+// 用户退出登录并跳转登录页面
+const router = useRouter()
 const confirm = () => {
   // 清空信息
   userStore.clearUserInfo()
+  // 跳转登录页面
+  router.push({ path: '/login' })
 }
 </script>
 
