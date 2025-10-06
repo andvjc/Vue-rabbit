@@ -8,6 +8,7 @@ export const useCartStore = defineStore('cart', () => {
   const cartList = ref([])
 
   // action
+  // 添加购物车
   const addCart = (goods) => {
     // 添加购物车操作
     // 如果已经在购物车里，count++
@@ -22,9 +23,17 @@ export const useCartStore = defineStore('cart', () => {
     }
   }
 
+  // 删除购物车
+  const delCart = (skuId) => {
+    // 通过 skuId 找到对应项的下标
+    const idx = cartList.value.findIndex((item) => item.id === skuId)
+    cartList.value.splice(idx, 1)
+  }
+
   return {
     cartList,
-    addCart
+    addCart,
+    delCart
   }
 }, {
   persist: true,
