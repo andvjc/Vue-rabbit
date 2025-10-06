@@ -2,6 +2,12 @@
 import { useUserStore } from '@/stores/user';
 
 const userStore = useUserStore()
+
+// 用户退出登录
+const confirm = () => {
+  // 清空信息
+  userStore.clearUserInfo()
+}
 </script>
 
 <template>
@@ -13,13 +19,9 @@ const userStore = useUserStore()
         <template v-if="userStore.userInfo.token">
           <li><a href=""><i class="iconfont icon-user"></i>{{ userStore.userInfo.account }}</a></li>
           <li>
-            <el-popconfirm
-              confirm-button-text="确认"
-              cancel-button-text="取消"
-              title="确认退出登录吗？"
-            >
+            <el-popconfirm @confirm="confirm" title="确认退出登录吗？" confirm-button-text="确认" cancel-button-text="取消">
               <template #reference>
-                <a href="">退出登录</a>
+                <a href="javascript:;">退出登录</a>
               </template>
             </el-popconfirm>
           </li>
@@ -28,8 +30,7 @@ const userStore = useUserStore()
         </template>
         <!-- 未登录的导航栏 -->
         <template v-else>
-          <li><a href="" 
-            @click="$router.push('/login')">请先登录</a></li>
+          <li><a href="" @click="$router.push('/login')">请先登录</a></li>
           <li><a href="">帮助中心</a></li>
           <li><a href="">关于我们</a></li>
         </template>
