@@ -3,6 +3,7 @@ import axios from "axios";
 import { ElMessage } from 'element-plus'
 import 'element-plus/theme-chalk/el-message.css'
 import { useUserStore } from "@/stores/user";
+import router from "@/router";
 //基础配置通常包括：
 // 1. 实例化 - baseURL + timeout
 // 2. 拦截器 - 携带token 401拦截等
@@ -30,11 +31,18 @@ httpInstance.interceptors.request.use(config => {
 
 // axios响应式拦截器
 httpInstance.interceptors.response.use(res => res.data, e => {
-  // 在拦截器里进行统一的错误提示
+  // 在拦截器里进行统一的登录错误提示
   ElMessage({
     type: 'warning',
     message: e.response.data.message
   })
+
+  // token 校验失败 401 ，重新登录
+  const userStore = useUserStore()
+  if (e.response.status === 401) {
+    userStore.clearUserInfo()
+    router.push('/login')
+  }
   return Promise.reject(e)
 })
 
