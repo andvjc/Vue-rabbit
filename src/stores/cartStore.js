@@ -32,11 +32,18 @@ export const useCartStore = defineStore('cart', () => {
 
   // 计算属性
   // 总的商品数量
+  // arr.reduce(callback(accumulator, currentValue, currentIndex, array), initialValue)
+  //  initialValue 初始值 赋值给第一个 accumulator
+  //  accumulator（累加器，上一次返回的结果）
+  //  currentValue（当前元素）
+  //  currentIndex（当前索引，可选）
+  //  array（原数组本身，可选）
   const allCount = computed(() => {
     return cartList.value.reduce((a, c) => a + c.count, 0)
   })
   // 总的价格
   const allPrice = computed(() => {
+
     return cartList.value.reduce((a, c) => a + c.count * c.price, 0)
   })
   return {
