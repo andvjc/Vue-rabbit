@@ -1,5 +1,7 @@
 <script setup>
+import { useUserStore } from '@/stores/user';
 
+const userStore = useUserStore()
 </script>
 
 <template>
@@ -8,8 +10,8 @@
     <div class="container">
       <ul>
         <!-- 登录成功的导航栏 -->
-        <template v-if="false">
-          <li><a href=""><i class="iconfont icon-user"></i>周杰伦</a></li>
+        <template v-if="userStore.userInfo.token">
+          <li><a href=""><i class="iconfont icon-user"></i>{{ userStore.userInfo.account }}</a></li>
           <li>
             <el-popconfirm
               confirm-button-text="确认"
@@ -26,7 +28,8 @@
         </template>
         <!-- 未登录的导航栏 -->
         <template v-else>
-          <li><a href=""  @click="$router.push('/login')">请先登录</a></li>
+          <li><a href="" 
+            @click="$router.push('/login')">请先登录</a></li>
           <li><a href="">帮助中心</a></li>
           <li><a href="">关于我们</a></li>
         </template>
