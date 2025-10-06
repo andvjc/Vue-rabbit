@@ -8,7 +8,7 @@
     <div class="container">
       <ul>
         <!-- 登录成功的导航栏 -->
-        <template v-if="true">
+        <template v-if="false">
           <li><a href=""><i class="iconfont icon-user"></i>周杰伦</a></li>
           <li>
             <el-popconfirm
@@ -26,7 +26,7 @@
         </template>
         <!-- 未登录的导航栏 -->
         <template v-else>
-          <li><a href="">请先登录</a></li>
+          <li><a href=""  @click="$router.push('/login')">请先登录</a></li>
           <li><a href="">帮助中心</a></li>
           <li><a href="">关于我们</a></li>
         </template>
