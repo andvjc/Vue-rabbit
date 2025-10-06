@@ -1,7 +1,8 @@
 <script setup>
   // 使用 pinia 中的数据
   import { useCategoryStore } from '@/stores/category';
-import { onMounted } from 'vue';
+  import HeaderCart from './HeaderCart.vue';
+
 
   const categoryStore = useCategoryStore()
 // 封装一下接口函数
@@ -58,6 +59,7 @@ import { onMounted } from 'vue';
           <RouterLink to="/">首页</RouterLink>
         </li>
         <li v-for="item in categoryStore.categoryList" :key="item.id">
+          <!-- 添加跳转路由 -->
           <RouterLink active-class="active" :to="`/category/${ item.id }`">{{ item.name }}</RouterLink>
         </li>
       </ul>
@@ -69,7 +71,7 @@ import { onMounted } from 'vue';
       </div>
 
       <!-- 购物车图标 -->
-
+      <HeaderCart></HeaderCart>
     </div>
   </header>
 </template>
