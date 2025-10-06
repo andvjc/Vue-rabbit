@@ -1,5 +1,43 @@
 <script setup>
+import { ref } from 'vue';
 
+
+
+// 表单校验
+// > 用户名：不能为空，字段名为 account
+// > 密码：不能为空且为6-14个字符，字段名为 password
+// > 同意协议：必选，字段名为 agree
+
+// 表单数据对象
+const userInfo = ref({
+  account: '',
+  password: '',
+  agree: false
+})
+
+// 定义规则数据对象
+const rules = {
+  account: [
+    { required: true, message: '用户名不能为空' }
+  ],
+  password: [
+    { required: true, message: '密码不能为空' },
+    { min: 6, max: 14, message: '密码长度要求6-14个字符' }
+  ],
+  agree: [
+    {
+      // 自定义校验规则
+      validator: (rule, val, callback) => {
+        if(val){
+          callback()
+        }
+        else{
+          callback(new Error('请勾选协议'))
+        }
+      }
+    }
+  ]
+}
 </script>
 
 
@@ -24,16 +62,15 @@
         </nav>
         <div class="account-box">
           <div class="form">
-            <el-form label-position="right" label-width="60px"
-              status-icon>
-              <el-form-item  label="账户">
-                <el-input/>
+            <el-form :model="userInfo" :rules="rules" label-position="right" label-width="60px" status-icon>
+              <el-form-item prop="account" label="账户">
+                <el-input v-model="userInfo.account" />
               </el-form-item>
-              <el-form-item label="密码">
-                <el-input/>
+              <el-form-item prop="password" label="密码">
+                <el-input v-model="userInfo.password" />
               </el-form-item>
-              <el-form-item label-width="22px">
-                <el-checkbox  size="large">
+              <el-form-item prop="agree" label-width="22px">
+                <el-checkbox v-model="userInfo.agree" size="large">
                   我已同意隐私条款和服务条款
                 </el-checkbox>
               </el-form-item>
