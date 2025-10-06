@@ -4,6 +4,7 @@ import { loginAPI } from '@/apis/user'
 import { ElMessage } from 'element-plus'
 import 'element-plus/theme-chalk/el-message.css'
 import { useRouter } from 'vue-router';
+import { useUserStore } from '@/stores/user';
 
 
 // 表单校验
@@ -42,6 +43,8 @@ const rules = {
   ]
 }
 
+// 实例化 userStore 对象
+const userStore = useUserStore()
 // 统一表单校验
 const formRef = ref(null)
 // 区别于 useRoute() 常用于读取路由信息
@@ -51,8 +54,8 @@ const doLogin = () => {
   formRef.value.validate(async(valid) => {
     if(valid){
       console.log('校验通过，进行登录')
-      const res = await loginAPI(userInfo.value)
-      console.log(res)
+      // 调用函数获取数据
+      await userStore.getUserInfo(userInfo.value)
       // 提示用户
       ElMessage({ type: 'success', message: '登录成功'})
       // 登录成功后跳转首页
