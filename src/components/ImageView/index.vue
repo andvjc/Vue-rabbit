@@ -26,6 +26,9 @@ const { elementX, elementY, isOutside} = useMouseInElement(target)
 const left = ref(0)
 const top = ref(0)
 
+const backgroundPositionX = ref(0)
+const backgroundPositionY = ref(0)
+
 // 监听 elementX/Y 变化
 watch([elementX, elementY, isOutside], () => {
   // 如果鼠标没有移入到盒子里面 直接不执行后面的逻辑
@@ -56,6 +59,11 @@ watch([elementX, elementY, isOutside], () => {
   if(elementY > 300){
     top.value = 200
   }
+
+  // 将滑块的显示区域和大图显示一致
+  // 实际上是改变图片位置，来使图片对应区域显示可见
+  backgroundPositionX.value = -left.value * 2
+  backgroundPositionY.value = -top.value * 2
 })
 </script>
 
@@ -68,7 +76,7 @@ watch([elementX, elementY, isOutside], () => {
     <div class="middle" ref="target"> 
       <img :src="imageList[activeIndex]" alt="">
       <!-- 蒙层小滑块 -->
-      <div class="layer" :style="{ left: `${left}px`, top: `${top}px` }"></div>
+      <div class="layer" v-show="!isOutside" :style="{ left: `${left}px`, top: `${top}px` }"></div>
     </div>
     <!-- 小图列表 -->
     <ul class="small">
@@ -80,11 +88,11 @@ watch([elementX, elementY, isOutside], () => {
     <!-- 放大镜图 -->
      <div class="large" :style="[
       {
-        backgroundImage: `url(${imageList[0]})`,
-        backgroundPositionX: `0px`,
-        backgroundPositionY: `0px`,
+        backgroundImage: `url(${imageList[activeIndex]})`,
+        backgroundPositionX: `${backgroundPositionX}px`,
+        backgroundPositionY: `${backgroundPositionY}px`,
       },
-    ]" v-show="false"></div>
+    ]" v-show="!isOutside"></div>
   </div>
 </template>
 
