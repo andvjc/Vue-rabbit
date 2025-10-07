@@ -26,8 +26,15 @@ export const useCartStore = defineStore('cart', () => {
   // 删除购物车
   const delCart = (skuId) => {
     // 通过 skuId 找到对应项的下标
-    const idx = cartList.value.findIndex((item) => item.id === skuId)
+    const idx = cartList.value.findIndex((item) => item.skuId === skuId)
     cartList.value.splice(idx, 1)
+  }
+
+  // 单选框功能
+  const singleCheck = (skuId, selected) => {
+    // 通过 skuId 找到对应项的选中状态，修改为最新传入的状态
+    const item = cartList.value.find((item) => item.skuId === skuId)
+    item.selected = selected
   }
 
   // 计算属性
@@ -51,7 +58,8 @@ export const useCartStore = defineStore('cart', () => {
     addCart,
     delCart,
     allCount,
-    allPrice
+    allPrice,
+    singleCheck
   }
 }, {
   persist: true,
