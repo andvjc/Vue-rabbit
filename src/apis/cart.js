@@ -32,7 +32,7 @@ export const delCartAPI = (ids) => {
   })
 }
 
-// 合并购物车数据的额接口
+// 合并购物车数据的接口
 export const mergeCartAPI = (data) => {
   return request({
     url: '/member/cart/merge',
