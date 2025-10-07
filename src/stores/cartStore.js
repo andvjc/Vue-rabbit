@@ -38,13 +38,13 @@ export const useCartStore = defineStore('cart', () => {
   }
 
   // 计算属性
-  // 总的商品数量
   // arr.reduce(callback(accumulator, currentValue, currentIndex, array), initialValue)
   //  initialValue 初始值 赋值给第一个 accumulator
   //  accumulator（累加器，上一次返回的结果）
   //  currentValue（当前元素）
   //  currentIndex（当前索引，可选）
   //  array（原数组本身，可选）
+  // 总的商品数量
   const allCount = computed(() => {
     return cartList.value.reduce((a, c) => a + c.count, 0)
   })
@@ -53,9 +53,19 @@ export const useCartStore = defineStore('cart', () => {
 
     return cartList.value.reduce((a, c) => a + c.count * c.price, 0)
   })
+  // 已选择的商品数量
+  const selectedCount = computed(() => {
+    return cartList.value.filter((item) => item.selected).reduce((a, c) => a + c.count, 0)
+  })
+  // 已选择商品的总价钱
+  const selectedPrice = computed(() => {
+    return cartList.value.filter((item) => item.selected).reduce((a, c) => a + c.count * c.price, 0)
+  })
 
   // 全选框
   const isAll = computed(() => {
+    // every() 用于检测数组中的所有元素是否都满足指定条件
+    // 如果所有元素都返回 true，则 every 返回 true；只要有一个不满足，就返回 false。
     return cartList.value.every((item) => item.selected)
   })
 
@@ -67,11 +77,13 @@ export const useCartStore = defineStore('cart', () => {
   }
   return {
     cartList,
-    addCart,
-    delCart,
     allCount,
     allPrice,
     isAll,
+    selectedCount,
+    selectedPrice,
+    addCart,
+    delCart,
     singleCheck,
     allCheck
   }
