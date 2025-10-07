@@ -1,25 +1,41 @@
 import { defineStore } from "pinia";
 import { computed, ref } from "vue";
-
-
+import { useUserStore } from "./user";
+import { insertCartAPI, findNewCartListAPI } from "@/apis/cart";
 
 export const useCartStore = defineStore('cart', () => {
   // state
   const cartList = ref([])
-
+  // 获取用户数据实例
+  const userStore = useUserStore()
+  // 通过计算属性，获取用户的登录状态
+  const isLogin = computed(() => {
+    return userStore.userInfo.token
+  })
   // action
   // 添加购物车
-  const addCart = (goods) => {
-    // 添加购物车操作
-    // 如果已经在购物车里，count++
-    // 如果没有，就 push 到 cartList
-    const item = cartList.value.find((item) => goods.skuId === item.skuId)
-    if (item) {
-      // 已经添加了，数量加 1
-      item.count++
+  const addCart = async (goods) => {
+    // 登录状态下，通过接口操作购物车
+    const { skuId, count } = goods
+    if (isLogin.value) {
+      // 登录状态下，加入购物车的逻辑
+      await insertCartAPI({ skuId, count })
+      // 通过接口拿到购物车数据
+      const res = await findNewCartListAPI()
+      cartList.value = res.result
     }
     else {
-      cartList.value.push(goods)
+      // 添加购物车操作
+      // 如果已经在购物车里，count++
+      // 如果没有，就 push 到 cartList
+      const item = cartList.value.find((item) => goods.skuId === item.skuId)
+      if (item) {
+        // 已经添加了，数量加 1
+        item.count++
+      }
+      else {
+        cartList.value.push(goods)
+      }
     }
   }
 
