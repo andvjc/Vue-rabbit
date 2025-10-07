@@ -1,6 +1,5 @@
 <script setup>
 import { ref } from 'vue';
-import { loginAPI } from '@/apis/user'
 import { ElMessage } from 'element-plus'
 import 'element-plus/theme-chalk/el-message.css'
 import { useRouter } from 'vue-router';
@@ -60,6 +59,7 @@ const doLogin = () => {
       ElMessage({ type: 'success', message: '登录成功'})
       // 登录成功后跳转首页
       router.replace({ path: '/' })
+      
     }
   })
 }

@@ -60,6 +60,11 @@ export const useCartStore = defineStore('cart', () => {
     cartList.value = res.result
   }
 
+  // 退出登录，清空本地购物车数据
+  const clearCart = () => {
+    cartList.value = []
+  }
+
   // 单选框功能
   const singleCheck = (skuId, selected) => {
     // 通过 skuId 找到对应项的选中状态，修改为最新传入的状态
@@ -114,6 +119,8 @@ export const useCartStore = defineStore('cart', () => {
     selectedPrice,
     addCart,
     delCart,
+    updateNewList,
+    clearCart,
     singleCheck,
     allCheck
   }
