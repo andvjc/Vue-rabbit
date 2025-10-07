@@ -1,6 +1,24 @@
 <script setup>
-const checkInfo = {}  // 订单对象
-const curAddress = {}  // 地址对象
+import { getCheckInfoAPI } from '@/apis/checkout';
+import { onMounted, ref } from 'vue';
+
+
+const checkInfo = ref({})  // 订单对象
+const defaultAddress = ref({})  // 默认地址
+// 获取订单详情数据
+const getCheckInfo = async () => {
+  const res = await getCheckInfoAPI()
+  checkInfo.value = res.result
+  // 从地址列表中找到 isDefault === 0 的那一个地址
+  const item = checkInfo.value.userAddresses.find(item => item.isDefault === 0)
+  defaultAddress.value = item
+}
+
+// 挂载完成后调用
+onMounted(() => {
+  getCheckInfo()
+})
+
 
 </script>
 
@@ -13,11 +31,11 @@ const curAddress = {}  // 地址对象
         <div class="box-body">
           <div class="address">
             <div class="text">
-              <div class="none" v-if="!curAddress">您需要先添加收货地址才可提交订单。</div>
+              <div class="none" v-if="!defaultAddress">您需要先添加收货地址才可提交订单。</div>
               <ul v-else>
-                <li><span>收<i />货<i />人：</span>{{ curAddress.receiver }}</li>
-                <li><span>联系方式：</span>{{ curAddress.contact }}</li>
-                <li><span>收货地址：</span>{{ curAddress.fullLocation }} {{ curAddress.address }}</li>
+                <li><span>收<i />货<i />人：</span>{{ defaultAddress.receiver }}</li>
+                <li><span>联系方式：</span>{{ defaultAddress.contact }}</li>
+                <li><span>收货地址：</span>{{ defaultAddress.fullLocation }} {{ defaultAddress.address }}</li>
               </ul>
             </div>
             <div class="action">
