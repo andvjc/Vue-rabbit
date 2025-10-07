@@ -6,3 +6,12 @@ export const getCheckInfoAPI = () => {
     url: '/member/order/pre'
   })
 }
+
+// 提交订单的接口
+export const createOrderAPI = (data) => {
+  return request({
+    url: '/member/order',
+    method: 'POST',
+    data
+  })
+}

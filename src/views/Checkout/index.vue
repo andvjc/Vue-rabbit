@@ -1,21 +1,67 @@
 <script setup>
-import { getCheckInfoAPI } from '@/apis/checkout';
+import { createOrderAPI, getCheckInfoAPI } from '@/apis/checkout';
 import { onMounted, ref } from 'vue';
-
+import { useRouter } from 'vue-router';
+import { useCartStore } from '@/stores/cartStore';
 
 const checkInfo = ref({})  // 订单对象
-const defaultAddress = ref({})  // 默认地址
+const curAddress = ref({}) // 当前选择地址
 // 获取订单详情数据
 const getCheckInfo = async () => {
   const res = await getCheckInfoAPI()
   checkInfo.value = res.result
-  // 从地址列表中找到 isDefault === 0 的那一个地址
+  // 从地址列表中找到 isDefault === 0 的那一个地址为默认地址
   const item = checkInfo.value.userAddresses.find(item => item.isDefault === 0)
-  defaultAddress.value = item
+  curAddress.value = item
 }
 
 // 控制弹窗,初始值为 false 不显示
 const showDialog = ref(false)
+
+// 切换地址
+const activeAddress = ref({}) //选中的地址
+
+const switchAddress = (item) => {
+  activeAddress.value = item
+}
+
+// 将选择切换的地址替换到当前地址
+const confirm = () => {
+  curAddress.value = activeAddress.value
+  showDialog.value = false  // 关闭弹窗
+  activeAddress.value = {}  // 切换完毕，重置一下
+}
+
+const router = useRouter()
+const cartStore = useCartStore()
+// 提交订单
+const createOrder = async() => {
+  // 接口会有返回值，用 res 接收一下
+  const res = await createOrderAPI({
+    deliveryTimeType: 1,
+    payType: 1,
+    payChannel: 1,
+    buyerMessage: '',
+    goods: checkInfo.value.goods.map(item => {
+      return{
+        skuId: item.skuId,
+        count: item.count
+      }
+    }),
+    addressId: curAddress.value.id
+  })
+  // 获取生成的订单 id
+  const orderId = res.result.id
+  router.push({
+    path: '/pay',
+    // 在路由跳转时，携带的参数
+    query: {
+      id: orderId
+    }
+  })
+  // 更新购物车信息
+  cartStore.updateNewList()
+}
 
 // 挂载完成后调用
 onMounted(() => {
@@ -34,11 +80,11 @@ onMounted(() => {
         <div class="box-body">
           <div class="address">
             <div class="text">
-              <div class="none" v-if="!defaultAddress">您需要先添加收货地址才可提交订单。</div>
+              <div class="none" v-if="!curAddress">您需要先添加收货地址才可提交订单。</div>
               <ul v-else>
-                <li><span>收<i />货<i />人：</span>{{ defaultAddress.receiver }}</li>
-                <li><span>联系方式：</span>{{ defaultAddress.contact }}</li>
-                <li><span>收货地址：</span>{{ defaultAddress.fullLocation }} {{ defaultAddress.address }}</li>
+                <li><span>收<i />货<i />人：</span>{{ curAddress.receiver }}</li>
+                <li><span>联系方式：</span>{{ curAddress.contact }}</li>
+                <li><span>收货地址：</span>{{ curAddress.fullLocation }} {{ curAddress.address }}</li>
               </ul>
             </div>
             <div class="action">
@@ -117,7 +163,7 @@ onMounted(() => {
         </div>
         <!-- 提交订单 -->
         <div class="submit">
-          <el-button type="primary" size="large" >提交订单</el-button>
+          <el-button type="primary" size="large" @click="createOrder">提交订单</el-button>
         </div>
       </div>
     </div>
@@ -126,7 +172,7 @@ onMounted(() => {
   <!-- 绑定一个 showDialog 控制弹窗是否展示  -->
   <el-dialog v-model="showDialog" title="切换收货地址" width="30%" center>
     <div class="addressWrapper">
-      <div class="text item" v-for="item in checkInfo.userAddresses" :key="item.id">
+      <div class="text item" :class="{active: activeAddress.id === item.id}" @click="switchAddress(item)" v-for="item in checkInfo.userAddresses" :key="item.id">
         <ul>
         <li><span>收<i />货<i />人：</span>{{ item.receiver }} </li>
         <li><span>联系方式：</span>{{ item.contact }}</li>
@@ -137,7 +183,7 @@ onMounted(() => {
     <template #footer>
       <span class="dialog-footer">
         <el-button>取消</el-button>
-        <el-button type="primary">确定</el-button>
+        <el-button type="primary" @click="confirm">确定</el-button>
       </span>
     </template>
   </el-dialog>
