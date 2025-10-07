@@ -22,7 +22,7 @@
   <LayoutHeaderFixed></LayoutHeaderFixed>
   <LayoutNav></LayoutNav>
   <LayoutHeader></LayoutHeader>
-  <!-- 二级路由出口 -->
+  <!-- 二级路由挂载点 -->
   <RouterView></RouterView>
   <LayoutFooter></LayoutFooter>
 </template>
