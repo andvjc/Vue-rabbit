@@ -53,13 +53,27 @@ export const useCartStore = defineStore('cart', () => {
 
     return cartList.value.reduce((a, c) => a + c.count * c.price, 0)
   })
+
+  // 全选框
+  const isAll = computed(() => {
+    return cartList.value.every((item) => item.selected)
+  })
+
+  // 单选框跟随全选框
+  const allCheck = (selected) => {
+    cartList.value.forEach((item) => {
+      item.selected = selected
+    })
+  }
   return {
     cartList,
     addCart,
     delCart,
     allCount,
     allPrice,
-    singleCheck
+    isAll,
+    singleCheck,
+    allCheck
   }
 }, {
   persist: true,
