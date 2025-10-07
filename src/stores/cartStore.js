@@ -1,7 +1,7 @@
 import { defineStore } from "pinia";
 import { computed, ref } from "vue";
 import { useUserStore } from "./user";
-import { insertCartAPI, findNewCartListAPI } from "@/apis/cart";
+import { insertCartAPI, findNewCartListAPI, delCartAPI } from "@/apis/cart";
 
 export const useCartStore = defineStore('cart', () => {
   // state
@@ -21,8 +21,7 @@ export const useCartStore = defineStore('cart', () => {
       // 登录状态下，加入购物车的逻辑
       await insertCartAPI({ skuId, count })
       // 通过接口拿到购物车数据
-      const res = await findNewCartListAPI()
-      cartList.value = res.result
+      updateNewList()
     }
     else {
       // 添加购物车操作
@@ -40,10 +39,25 @@ export const useCartStore = defineStore('cart', () => {
   }
 
   // 删除购物车
-  const delCart = (skuId) => {
-    // 通过 skuId 找到对应项的下标
-    const idx = cartList.value.findIndex((item) => item.skuId === skuId)
-    cartList.value.splice(idx, 1)
+  const delCart = async (skuId) => {
+    // 登录状态下，删除购物车数据
+    if (isLogin.value) {
+      // 通过调用接口删除购物车中的商品
+      await delCartAPI([skuId])
+      // 删除后重新调用接口获取最新购物车数据
+      updateNewList()
+    }
+    else {
+      // 通过 skuId 找到对应项的下标
+      const idx = cartList.value.findIndex((item) => item.skuId === skuId)
+      cartList.value.splice(idx, 1)
+    }
+  }
+
+  // 获取购物车最新数据
+  const updateNewList = async () => {
+    const res = await findNewCartListAPI()
+    cartList.value = res.result
   }
 
   // 单选框功能
