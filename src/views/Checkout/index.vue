@@ -14,6 +14,9 @@ const getCheckInfo = async () => {
   defaultAddress.value = item
 }
 
+// 控制弹窗,初始值为 false 不显示
+const showDialog = ref(false)
+
 // 挂载完成后调用
 onMounted(() => {
   getCheckInfo()
@@ -39,7 +42,7 @@ onMounted(() => {
               </ul>
             </div>
             <div class="action">
-              <el-button size="large" @click="toggleFlag = true">切换地址</el-button>
+              <el-button size="large" @click="showDialog = true">切换地址</el-button>
               <el-button size="large" @click="addFlag = true">添加地址</el-button>
             </div>
           </div>
@@ -120,6 +123,24 @@ onMounted(() => {
     </div>
   </div>
   <!-- 切换地址 -->
+  <!-- 绑定一个 showDialog 控制弹窗是否展示  -->
+  <el-dialog v-model="showDialog" title="切换收货地址" width="30%" center>
+    <div class="addressWrapper">
+      <div class="text item" v-for="item in checkInfo.userAddresses" :key="item.id">
+        <ul>
+        <li><span>收<i />货<i />人：</span>{{ item.receiver }} </li>
+        <li><span>联系方式：</span>{{ item.contact }}</li>
+        <li><span>收货地址：</span>{{ item.fullLocation + item.address }}</li>
+        </ul>
+      </div>
+    </div>
+    <template #footer>
+      <span class="dialog-footer">
+        <el-button>取消</el-button>
+        <el-button type="primary">确定</el-button>
+      </span>
+    </template>
+  </el-dialog>
   <!-- 添加地址 -->
 </template>
 
