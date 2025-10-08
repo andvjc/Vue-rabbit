@@ -29,11 +29,18 @@ onMounted(() => {
   getOrderList()
 })
 
+// tab 切换
+const tabChange = (type) => {
+  // 将当前的 type 传给 params 修改请求订单数据的状态
+  params.value.orderState = type
+  getOrderList()
+}
+
 </script>
 
 <template>
   <div class="order-container">
-    <el-tabs>
+    <el-tabs @tab-change="tabChange">
       <!-- tab切换 -->
       <el-tab-pane v-for="item in tabTypes" :key="item.name" :label="item.label" />
 
